@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REN · Интерактивная физиология почки</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M20.5 4.5c4.6.4 7.2 4.8 6.8 9.8-.4 5.3-2.8 8.4-6.4 11.3-3.4 2.7-8.6 3-11.4-.4-2.9-3.5-1.4-8 .9-10.3 2.3-2.4 2.5-4.6 1.6-6.9 1.8-2.6 5-3.8 8.5-3.5Z" fill="url(#kg)" stroke="#7dd3fc" stroke-width="1.2"/><path d="M18.5 12.5c-2.2.6-3.4 2.6-3.2 4.8.2 2 1.6 3.6 3.4 4.4" stroke="#fca5a5" stroke-width="1.6" stroke-linecap="round"/><defs><linearGradient id="kg" x1="6" y1="4" x2="28" y2="28"><stop stop-color="#7f1d1d"/><stop offset=".55" stop-color="#dc2626"/><stop offset="1" stop-color="#fb7185"/></linearGradient></defs></svg>
+      </div>
+      <div>
+        <h1>REN · Интерактивная физиология почки</h1>
+        <p>Анатомия · гистология · биофизика · патология</p>
+      </div>
+    </div>
+    <div class="hdr-status" id="hdrStatus"><span class="dot"></span> Canvas 2D · 60 fps · Шаг 1 из 5</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Разделы симулятора">
+    <button class="tabbtn on done" data-tab="1"><span class="num">1</span>Анатомия 3D и пути выведения</button>
+    <button class="tabbtn done" data-tab="2"><span class="num">2</span>Нефрон и физиология</button>
+    <button class="tabbtn done" data-tab="3"><span class="num">3</span>Эндокринология почек</button>
+    <button class="tabbtn done" data-tab="4"><span class="num">4</span>Патологии диуреза</button>
+    <button class="tabbtn done" data-tab="5"><span class="num">5</span>От крови до мочи · 3D</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+<!-- ================= TAB 1 ================= -->
+<section class="tab-panel on" id="tab-1">
+
+  <div class="sec-head">
+    <div class="eyebrow">Вкладка 1 · Шаг 1</div>
+    <h2>Анатомия 3D и пути выведения</h2>
+    <p class="lead">Многослойная модель почки: включите нужные слои, наведите курсор на структуру, покрутите масштаб колесом и откройте пульсирующие метки — ультраструктурные врезки почечного тельца и сегментов канальца.</p>
+  </div>
+
+  <!-- 1. HERO -->
+  <div class="card hero">
+    <div class="hero-grid">
+      <div style="min-width:0">
+        <div class="cv-wrap cv-anat" id="anatWrap">
+          <canvas id="cAnatomy"></canvas>
+          <div class="cv-hint">колесо — масштаб · перетаскивание — сдвиг · клик по розовой метке — врезка</div>
+        </div>
+        <div class="chips mt" id="anatChips" style="margin-top:12px">
+          <button class="chip on" data-l="capsule"><i style="background:#bfe3ff;color:#bfe3ff"></i>Капсула и дольчатость</button>
+          <button class="chip on" data-l="adrenal"><i style="background:#f5c04a;color:#f5c04a"></i>Надпочечник</button>
+          <button class="chip on" data-l="parenchyma"><i style="background:#d98a80;color:#d98a80"></i>Кора и мозг</button>
+          <button class="chip on" data-l="arteries"><i style="background:#ef4444;color:#ef4444"></i>Артерии</button>
+          <button class="chip on" data-l="veins"><i style="background:#3b82f6;color:#3b82f6"></i>Вены</button>
+          <button class="chip on" data-l="lymph"><i style="background:#6ee7b7;color:#6ee7b7"></i>Лимфатика</button>
+          <button class="chip on" data-l="nerves"><i style="background:#fbbf24;color:#fbbf24"></i>Нервы</button>
+          <button class="chip on" data-l="collect"><i style="background:#e9d5c0;color:#e9d5c0"></i>Чашечки и мочеточник</button>
+          <button class="chip on" data-l="flow"><i style="background:#fda4af;color:#fda4af"></i>Поток частиц</button>
+          <button class="chip" data-l="segments"><i style="background:#c084fc;color:#c084fc"></i>Сегменты почки</button>
+          <button class="chip" data-l="accessory"><i style="background:#fb7185;color:#fb7185"></i>Добавочные артерии</button>
+          <button class="chip" data-l="brodel"><i style="background:#e2e8f0;color:#e2e8f0"></i>Линия Брёделя</button>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="info-card" id="anatInfo">
+          <div class="eyebrow" style="margin-bottom:4px">Структура</div>
+          <h3 id="infoTitle">Наведите курсор на модель</h3>
+          <p id="infoDesc">Здесь появится описание структуры: наведите курсор на любой сосуд, пирамиду, чашечку или надпочечник. Клик по розовой пульсирующей метке открывает врезку.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn sm" id="btnInset1">Врезка A · Почечное тельце</button>
+          <button class="btn sm" id="btnInset2">Врезка B · Каналец</button>
+          <button class="btn ghost sm" id="btnAnatReset">Сбросить вид</button>
+        </div>
+        <div class="card" style="padding:14px 15px;border-radius:22px">
+          <div class="legend">
+            <span><i style="background:#ef4444;color:#ef4444"></i>артерии · эритроциты</span>
+            <span><i style="background:#3b82f6;color:#3b82f6"></i>вены</span>
+            <span><i style="background:#6ee7b7;color:#6ee7b7"></i>лимфа</span>
+            <span><i style="background:#fbbf24;color:#fbbf24"></i>нервы</span>
+            <span><i style="background:#38bdf8;color:#38bdf8"></i>H₂O</span>
+            <span><i style="background:#f59e0b;color:#f59e0b"></i>Na⁺ / Cl⁻</span>
+            <span><i style="background:#10b981;color:#10b981"></i>глюкоза</span>
+            <span><i style="background:#c084fc;color:#c084fc"></i>K⁺ · мочевина</span>
+            <span><i style="background:#f472b6;color:#f472b6"></i>мочевина (UT-A)</span>
+            <span><i style="background:#a78bfa;color:#a78bfa"></i>альбумин</span>
+            <span><i style="background:#2dd4bf;color:#2dd4bf"></i>H⁺ / HCO₃⁻</span>
+            <span><i style="background:#ef4444;color:#ef4444"></i>RBC — алый</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="stats" id="statsRow">
+      <div class="stat"><div class="k">Длина</div><div class="v">10–12 см</div><div class="n">левая обычно длиннее</div></div>
+      <div class="stat"><div class="k">Ширина</div><div class="v">5–6 см</div><div class="n">латеральный край выпуклый</div></div>
+      <div class="stat"><div class="k">Толщина</div><div class="v">3–4 см</div><div class="n">переднее-задний размер</div></div>
+      <div class="stat"><div class="k">Масса</div><div class="v">120–200 г</div><div class="n">левая немного тяжелее</div></div>
+      <div class="stat"><div class="k">Уровень</div><div class="v">Th12–L2</div><div class="n">забрюшинно, по бокам позвоночника</div></div>
+      <div class="stat"><div class="k">Правая почка</div><div class="v">−1…1,5 см</div><div class="n">ниже левой из-за печени</div></div>
+    </div>
+  </div>
+
+  <!-- 2. TOPOGRAPHY -->
+  <div class="sec-head">
+    <div class="eyebrow">Часть А · Раздел 1–2</div>
+    <h2>Забрюшинная топография, ворота и фиксирующий аппарат</h2>
+    <p class="lead">Переключайте вид «спереди / сзади» и наводите курсор: схема показывает, куда проецируются ворота, какие мышцы и нервы лежат за почкой и где проходит бессосудистая линия Брёделя.</p>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="cv-bar">
+        <div class="cv-title"><span class="bdot"></span>Топография правой и левой почки (вид сзади)</div>
+        <div class="seg" id="topoSeg">
+          <button class="on" data-v="back">Сзади · точка Симпсона</button>
+          <button data-v="front">Спереди · IX ребро</button>
+        </div>
+      </div>
+      <div class="cv-wrap cv-topo"><canvas id="cTopo"></canvas></div>
+      <div class="chips mt" style="margin-top:10px" id="topoChips">
+        <button class="chip on" data-t="fascia"><i style="background:#7dd3fc;color:#7dd3fc"></i>Фасция Герота и паранефрон</button>
+        <button class="chip on" data-t="muscles"><i style="background:#f472b6;color:#f472b6"></i>Мышечное ложе</button>
+        <button class="chip on" data-t="nerves"><i style="background:#fbbf24;color:#fbbf24"></i>Нервы поясничного сплетения</button>
+        <button class="chip on" data-t="projection"><i style="background:#fb7185;color:#fb7185"></i>Проекция ворот</button>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <span class="tag blue">Морфометрия и поверхности</span>
+        <ul class="facts">
+          <li><b>Расположение:</b> забрюшинное пространство (spatium retroperitoneale) по бокам от позвоночника на уровне <b>Th12–L2</b>.</li>
+          <li><b>Правая почка</b> лежит на 1–1,5 см ниже левой из-за печени. Левая обычно немного длиннее и тяжелее.</li>
+          <li><b>Передняя поверхность</b> (facies anterior) обращена вперёд и латерально под углом <b>30–45°</b> к фронтальной плоскости.</li>
+          <li><b>Задняя поверхность</b> (facies posterior) уплощена, обращена назад и медиально; на ней вдавления от мышц и XII ребра.</li>
+          <li>Естественные бугристости, дольчатость и складки — норма, а не патология.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag red">Ворота почки (hilum renale)</span>
+        <ul class="facts">
+          <li>Ограничены <b>передней и задней губами</b> (labium anterius et posterius). Задняя губа выступает медиальнее, поэтому сзади ворота уже, а большая часть лоханки открыта — ориентир для <b>задней пиелотомии</b>.</li>
+          <li>Порядок элементов спереди назад — <b>В-А-М</b>: почечная вена → почечная артерия → лоханка / мочеточник.</li>
+          <li><b>Линия Брёделя</b> — бессосудистая зона стыка передних и задних сегментарных артерий на латеральном крае, чуть сзади от срединной линии. Здесь проводят нефротомию.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="cards mt">
+    <div class="card">
+      <span class="tag blue">Фиброзная капсула (capsula fibrosa)</span>
+      <ul class="facts">
+        <li>Плотная неоформленная соединительная ткань: коллаген I и III типов, эластические волокна, немного гладких миоцитов.</li>
+        <li>Легко снимается со здоровой паренхимы — плотных трабекул вглубь нет.</li>
+        <li>Тесно связана с субкапсулярным капиллярным сплетением: при снятии капсулы оно обнажается.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag green">Почечная фасция Герота (fascia renalis)</span>
+      <ul class="facts">
+        <li>Разделяет забрюшинную клетчатку на <b>паранефрон</b> (жировая капсула внутри фасции) и наружные <b>параколон</b> и ретроренальное пространство.</li>
+        <li>Внизу листки фасции не срастаются — поэтому при быстром похудении жировая подушка уменьшается и развивается <b>нефроптоз</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag gold">Задняя синтопия</span>
+      <ul class="facts">
+        <li><b>Верхняя треть</b> прилежит к поясничной части диафрагмы, которая отделяет почку от рёберно-диафрагмального синуса плевры.</li>
+        <li><b>Нижние две трети</b> лежат на мышечном ложе (изнутри кнаружи): m. psoas major → m. quadratus lumborum → апоневроз m. transversus abdominis.</li>
+        <li>Между задней поверхностью почки и мышцами сверху вниз идут три нерва поясничного сплетения: <b>n. subcostalis, n. iliohypogastricus, n. ilioinguinalis</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag violet">Проекция ворот на стенки тела</span>
+      <ul class="facts">
+        <li><b>Спереди</b> — у конца хряща IX ребра: пересечение наружного края прямой мышцы живота с рёберной дугой.</li>
+        <li><b>Сзади</b> — в пояснично-рёберном углу: точка Симпсона (угол Гринфельта) между XII ребром и m. erector spinae. Здесь проверяют симптом Пастернацкого.</li>
+        <li>Боли при растяжении капсулы и лоханки иррадиируют в поясницу, пах и бедро.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. MICROCIRCULATION -->
+  <div class="sec-head">
+    <div class="eyebrow">Часть А · Раздел 2</div>
+    <h2>Ангиоархитектоника, микроциркуляция, лимфатика и иннервация</h2>
+    <p class="lead">Слева — «чудесная сеть»: приносящие и выносящие артериолы, клубочек, перитубулярные капилляры и прямые сосуды (vasa recta). Справа — почечное сплетение и лимфатические коллекторы. Частицы окрашены по веществам, которые они переносят.</p>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="cv-bar">
+        <div class="cv-title"><span class="bdot"></span>Микроциркуляция: кортикальный и юкстамедуллярный нефрон</div>
+        <div class="seg" id="microSeg">
+          <button class="on" data-m="both">Оба</button>
+          <button data-m="cortical">Кортикальный</button>
+          <button data-m="juxta">Юкстамедуллярный</button>
+        </div>
+      </div>
+      <div class="cv-wrap cv-wide"><canvas id="cMicro"></canvas></div>
+      <div class="grid g-2 mt" style="align-items:end">
+        <div class="ctl">
+          <div class="lbl"><span>Тонус выносящей артериолы (vas efferens)</span><b id="effToneVal">100 %</b></div>
+          <input type="range" id="effTone" min="50" max="160" value="100" aria-label="Тонус выносящей артериолы">
+          <div class="small mut" id="effToneHint">Сужение выносящей артериолы повышает давление в клубочке и в перитубулярных капиллярах, меняет гематокрит выносящей крови (эффект skimming).</div>
+        </div>
+        <div class="grid g-2" style="gap:8px">
+          <div class="stat" style="padding:10px 12px"><div class="k">Перитубулярные капилляры</div><div class="v" id="readPT">12,5 мм рт. ст.</div><div class="n">норма 10–15</div></div>
+          <div class="stat" style="padding:10px 12px"><div class="k">Клубочковые капилляры</div><div class="v" id="readGC">55 мм рт. ст.</div><div class="n">норма 50–60</div></div>
+          <div class="stat" style="padding:10px 12px"><div class="k">Ht выносящей крови</div><div class="v" id="readHt">52 %</div><div class="n">выше, чем в приносящей (≈45 %)</div></div>
+          <div class="stat" style="padding:10px 12px"><div class="k">Прямые сосуды (мозг)</div><div class="v">vasa recta</div><div class="n">нисх. UT-B/AQP1 · восх. фенестры 50–80 нм</div></div>
+        </div>
+      </div>
+      <div class="dotgrid mt">
+        <span><i style="background:#ef4444"></i>эритроциты</span>
+        <span><i style="background:#a78bfa"></i>альбумин</span>
+        <span><i style="background:#38bdf8"></i>H₂O</span>
+        <span><i style="background:#f59e0b"></i>Na⁺ / Cl⁻</span>
+        <span><i style="background:#10b981"></i>глюкоза</span>
+        <span><i style="background:#c084fc"></i>K⁺</span>
+        <span><i style="background:#f472b6"></i>мочевина</span>
+        <span><i style="background:#2dd4bf"></i>H⁺ / HCO₃⁻</span>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <span class="tag red">Артерии: внеорганные и сегментарные</span>
+        <ul class="facts">
+          <li><b>a. renalis</b> отходит от боковой стенки аорты на уровне L1–L2, чуть ниже верхней брыжеечной артерии.</li>
+          <li>До ворот отдаёт <b>нижнюю надпочечниковую артерию</b>, мочеточниковые (rr. ureterici) и капсулярные ветви.</li>
+          <li>У ворот делится на <b>переднюю ветвь</b> (впереди лоханки → 4 сегментарные: верхняя, верхняя передняя, нижняя передняя, нижняя) и <b>заднюю ветвь</b> (позади лоханки → задняя сегментарная).</li>
+          <li><b>Добавочные почечные артерии</b> — у 25–30 % людей; нижнеполюсная может сдавливать мочеточник и вызвать гидронефроз.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag blue">Венозная система</span>
+        <ul class="facts">
+          <li>Широкие внутри- и внеорганные анастомозы; 2–3 ствола спереди от лоханки.</li>
+          <li><b>Правая почечная вена</b> короткая (2–3 см), впадает в НПВ без притоков.</li>
+          <li><b>Левая</b> длинная (7–8 см), идёт между аортой и верхней брыжеечной артерией. Сверху принимает левую центральную надпочечниковую вену, снизу под прямым углом — левую яичковую / яичниковую вену (синдром «щелкунчика»), сзади — рено-азиго-люмбальный анастомоз.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag violet">Чудесная сеть (rete mirabile)</span>
+        <ul class="facts">
+          <li>Междолевые → дуговые → междольковые артерии → приносящие артериолы. В поверхностной коре они отходят под острым углом, в глубокой — под тупым: возникает <b>skimming</b> и разный гематокрит.</li>
+          <li>Эндотелий клубочковых капилляров: фенестры <b>70–100 нм без диафрагм</b>, гликокаликс из сиалопротеинов и гиалуронана; давление <b>50–60 мм рт. ст.</b></li>
+          <li><b>Выносящие артериолы:</b> корковые — узкие → перитубулярные капилляры (10–15 мм рт. ст.); юкстамедуллярные — широкие, с мощной гладкой мускулатурой → пучки vasa recta.</li>
+          <li><b>Vasa recta descendens:</b> непрерывный нефенестрированный эндотелий, переносчики UT-B и AQP1, перициты.</li>
+          <li><b>Vasa recta ascendens:</b> фенестрированный эндотелий 50–80 нм с диафрагмами — захват воды и солей.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="grid g-2 mt">
+    <div class="card">
+      <div class="cv-bar">
+        <div class="cv-title"><span class="bdot" style="background:#fbbf24;box-shadow:0 0 10px #fbbf24"></span>Почечное сплетение: 3 эффекторные мишени и афференты</div>
+      </div>
+      <div class="cv-wrap cv-nerve"><canvas id="cNerve"></canvas></div>
+      <div class="seg mt" id="nerveSeg" style="margin-top:10px">
+        <button class="on" data-n="a1">α₁ · артериолы</button>
+        <button data-n="b1">β₁ · ЮГ-клетки</button>
+        <button data-n="a1b">α₁B/α₂ · канальцы</button>
+        <button data-n="aff">Афференты R1/R2</button>
+      </div>
+      <p class="small mut" id="nerveText" style="margin-top:8px"></p>
+    </div>
+    <div class="card">
+      <div class="cv-bar">
+        <div class="cv-title"><span class="bdot" style="background:#6ee7b7;box-shadow:0 0 10px #6ee7b7"></span>Лимфатический дренаж почки</div>
+      </div>
+      <div class="cv-wrap cv-nerve"><canvas id="cLymph"></canvas></div>
+      <ul class="facts" style="margin-top:10px">
+        <li>Слепые капилляры в корковом интерстиции и под капсулой; в мозговом слое лимфатических капилляров нет — их функцию берут на себя восходящие vasa recta.</li>
+        <li>Лимфа идёт параллельно артериям, у ворот формирует <b>4–6 коллекторов</b>.</li>
+        <li><b>Справа:</b> латерокавальные, прекавальные, ретрокавальные узлы. <b>Слева:</b> парааортальные.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card mt">
+    <span class="tag gold">Иннервация (plexus renalis)</span>
+    <p class="small mut">Симпатические эфферентные волокна идут из чревного и аортопочечного узлов и внутренностных нервов (Th10–L1).</p>
+    <div class="cards mt" style="margin-top:8px">
+      <div><h4>Эфференты: норадреналин → 3 мишени</h4><ul class="facts"><li><b>α₁</b> на гладких миоцитах артериол → вазоконстрикция</li><li><b>β₁</b> на ЮГ-клетках → секреция ренина</li><li><b>α₁B, α₂</b> на эпителии канальцев → реабсорбция Na⁺ и воды</li></ul></div>
+      <div><h4>Афференты и парасимпатика</h4><ul class="facts"><li>Механорецепторы лоханки и капсулы, хеморецепторы R1/R2 → рено-ренальный рефлекс; боль иррадиирует в поясницу, пах, бедро.</li><li>Истинной парасимпатической иннервации паренхимы практически нет: блуждающий нерв доходит лишь до лоханки и мочеточника.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- 4. CORTEX / MEDULLA / INSETS -->
+  <div class="sec-head">
+    <div class="eyebrow">Часть А · Раздел 3</div>
+    <h2>Кора, мозговое вещество, строма и ультраструктурные врезки</h2>
+    <p class="lead">Кликните по пульсирующей метке на модели или по карточке врезки: откроется интерактивная ультраструктура почечного тельца и сегментов канальца.</p>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="cv-bar">
+        <div class="cv-title"><span class="bdot"></span>Клиновидный блок почки: кора → пирамида → сосочек</div>
+        <div class="seg" id="wedgeSeg"><button class="on" data-w="all">Все зоны</button><button data-w="cortex">Кора</button><button data-w="medulla">Мозг</button><button data-w="stroma">Строма</button></div>
+      </div>
+      <div class="cv-wrap cv-wedge"><canvas id="cCortex"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="cv-bar"><div class="cv-title"><span class="bdot" style="background:#f5c04a;box-shadow:0 0 10px #f5c04a"></span>Надпочечник (glandula suprarenalis): разрез</div></div>
+      <div class="cv-wrap cv-adr"><canvas id="cAdrenal"></canvas></div>
+    </div>
+  </div>
+  <div class="inset-links">
+    <button class="inset-link" data-inset="1"><span class="ico">A</span><span><b>Врезка A · Почечное тельце (150–250 мкм)</b><span>Подоциты и педикулы, щелевые диафрагмы 25–40 нм, 3-слойная ГБМ, фенестрированный эндотелий, мезангий, полюсы клубочка</span></span></button>
+    <button class="inset-link" data-inset="2"><span class="ico">B</span><span><b>Врезка B · Цитофизиология сегментов канальца</b><span>S1–S3, тонкие и толстые колена петли Генле, дистальный каналец, собирательная трубка: все переносчики и клетки</span></span></button>
+  </div>
+  <div class="cards mt">
+    <div class="card">
+      <span class="tag red">Корковое вещество (cortex renis, 4–7 мм)</span>
+      <ul class="facts">
+        <li><b>Pars convoluta</b> — почечные тельца, извитые канальцы, связующие трубочки; мелкая гранулярность среза.</li>
+        <li><b>Pars radiata</b> — мозговые лучи Ферейна: прямые отделы канальцев и начальные собирательные трубочки идут от основания пирамиды к капсуле.</li>
+        <li><b>Почечные столбы Бертена</b> (columnae renales) спускаются между пирамидами и несут междолевые сосуды, нервы и лимфатику.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag gold">Мозговое вещество (medulla renis, 10–15 пирамид)</span>
+      <ul class="facts">
+        <li><b>Наружная зона, наружная полоска:</b> прямые сегменты проксимальных и дистальных канальцев.</li>
+        <li><b>Наружная зона, внутренняя полоска:</b> тонкие нисходящие и толстые восходящие колена.</li>
+        <li><b>Внутренняя зона:</b> вершины пирамид и сосочки (papillae renales) с решётчатым полем (area cribrosa): только тонкие колена, протоки Беллини и vasa recta.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag green">Интерстиций (строма)</span>
+      <ul class="facts">
+        <li><b>5–7 % объёма</b> в коре и <b>30–40 %</b> на вершинах пирамид.</li>
+        <li>Матрикс: гиалуроновая кислота, протеогликаны, ретикулярные волокна III типа.</li>
+        <li><b>Звёздчатые фибробластоподобные клетки</b> (кора и наружный мозг) — синтез эритропоэтина при гипоксии.</li>
+        <li><b>Липидсодержащие клетки</b> (внутренний мозг) лежат перпендикулярно канальцам, как ступени лестницы, — секретируют PGE₂, PGI₂, медуллипин.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag violet">Надпочечник: слои коры и мозг</span>
+      <ul class="facts">
+        <li>Фиброзная капсула → <b>zona glomerulosa</b> (клубочковые арки, альдостерон) → <b>zona fasciculata</b> (радиальные пучки, кортизол) → <b>zona reticularis</b> (сеть, андрогены).</li>
+        <li>Кора золотисто-жёлтая из-за липидов; мозговое вещество тёмно-красно-коричневое (хромаффинные клетки, адреналин и норадреналин).</li>
+        <li>В центре — <b>центральная надпочечниковая вена</b>; справа она впадает в НПВ, слева — в левую почечную вену.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. LUT -->
+  <div class="sec-head">
+    <div class="eyebrow">Часть Д · Раздел 4</div>
+    <h2>Чашечно-лоханочный комплекс, мочеточники, пузырь и рефлекс микции</h2>
+    <p class="lead">Двигайте ползунок объёма пузыря: при 250–300 мл срабатывает рефлекс микции. Переключайте фазу, пол уретры и наводите курсор на стенку мочевыводящих путей.</p>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="cv-bar">
+        <div class="cv-title"><span class="bdot"></span>От чашечки до уретры: перистальтика и рефлекс микции</div>
+        <div class="seg" id="phaseSeg">
+          <button class="on" data-p="store">Фаза накопления</button>
+          <button data-p="void">Фаза опорожнения</button>
+        </div>
+      </div>
+      <div class="cv-wrap cv-lut"><canvas id="cLut"></canvas></div>
+      <div class="grid g-2 mt">
+        <div class="ctl">
+          <div class="lbl"><span>Объём мочи в пузыре</span><b id="volVal">120 мл</b></div>
+          <input type="range" id="blaVol" min="0" max="600" value="120" aria-label="Объём мочи в пузыре">
+          <div class="small mut" id="volHint">Порог рефлекса микции — 250–300 мл. Растяжение стенки возбуждает механорецепторы.</div>
+        </div>
+        <div class="ctl">
+          <div class="lbl"><span>Модель уретры</span><b id="sexVal">Женская · 3–5 см</b></div>
+          <div class="seg" id="sexSeg" style="margin-top:2px">
+            <button class="on" data-s="f">Женская (3–5 см, прямая)</button>
+            <button data-s="m">Мужская (16–22 см, 2 изгиба)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="cv-bar"><div class="cv-title"><span class="bdot" style="background:#34d399;box-shadow:0 0 10px #34d399"></span>Стенка мочевыводящих путей: 3 слоя</div></div>
+        <div class="cv-wrap cv-barrier"><canvas id="cWall"></canvas></div>
+        <p class="small mut" style="margin-top:8px">Наведите курсор: уротелий с зонтичными клетками и бляшками уроплакинов не пропускает концентрированную мочу; под ним — собственная пластинка, мышечный слой и адвентиция.</p>
+      </div>
+      <div class="card">
+        <span class="tag green">Рефлекс микции</span>
+        <div id="mictInfo"></div>
+      </div>
+    </div>
+  </div>
+  <div class="cards mt">
+    <div class="card">
+      <span class="tag red">Форникальный аппарат</span>
+      <ul class="facts">
+        <li><b>8–12 малых чашечек</b> (calices renales minores) охватывают сосочки; в сводах лежат мышцы.</li>
+        <li><b>m. levator fornicis</b> расширяет свод в диастолу; <b>m. sphincter fornicis</b> сжимает его в систолу и препятствует пиелоренальному рефлюксу.</li>
+        <li>Атипичные <b>клетки-пейсмекеры</b> дают спонтанные импульсы 2–6 в минуту и запускают перистальтику.</li>
+        <li>2–3 малые чашечки сливаются в <b>большую чашечку</b> (calix renalis major), затем в <b>почечную лоханку</b> (pelvis renalis).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag blue">Мочеточники (ureteres)</span>
+      <ul class="facts">
+        <li>Длина 25–30 см, диаметр 4–7 мм. Части: брюшная (pars abdominalis), тазовая (pars pelvina), интрамуральная (pars intramuralis).</li>
+        <li>Перистальтика 2–3 см/с гонит мочу порциями.</li>
+        <li><b>3 физиологических сужения:</b> лоханочно-мочеточниковый сегмент; перекрёст с подвздошными сосудами; косое впадение в стенку пузыря (антирефлюксный клапан).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag violet">Мочевой пузырь и уретра</span>
+      <ul class="facts">
+        <li>Стенка: <b>детрузор</b> (m. detrusor vesicae); гладкий <b>треугольник Льето</b> (trigonum vesicae) между устьями мочеточников и внутренним отверстием уретры.</li>
+        <li>Непроизвольный <b>внутренний сфинктер</b> у шейки и произвольный поперечнополосатый <b>наружный сфинктер</b> в мочеполовой диафрагме.</li>
+        <li><b>Женская уретра:</b> 3–5 см, прямая. <b>Мужская:</b> 16–22 см — предстательная (с семявыбрасывающими протоками), перепончатая, губчатая части и 2 изгиба.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag gold">Трёхслойная стенка мочевыводящих путей</span>
+      <ul class="facts">
+        <li><b>Слизистая:</b> переходный уротелий, зонтичные клетки, белковые бляшки из уроплакинов — стенка непроницаема для концентрированной мочи.</li>
+        <li><b>Мышечная:</b> внутренний продольный и наружный циркулярный слои; в нижней трети мочеточника и в пузыре появляется третий слой.</li>
+        <li><b>Наружная:</b> адвентиция, у пузыря сверху — сероза.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= TABS 2–4 ================= -->
+<section class="tab-panel" id="tab-2">
+  <div class="sec-head">
+    <div class="eyebrow">Вкладка 2 · Шаг 2</div>
+    <h2>Симулятор нефрона и 3 этапа мочеобразования</h2>
+    <p class="lead">Нефрон от приносящей артериолы до конечной мочи: фильтрация, реабсорбция и секреция. Двигайте ползунки, включайте препараты и патологию — градиент мозга, колба мочи и телеметрия пересчитываются мгновенно.</p>
+  </div>
+
+  <div class="card">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot"></span>Нефрон: кортикальный и юкстамедуллярный · градиент 300 → 1200–1400 мОсм/л</div>
+      <div class="seg" id="nephSeg">
+        <button class="on" data-n="both">Оба типа</button>
+        <button data-n="cort">Корковый · 80–85%</button>
+        <button data-n="juxta">Юкстамедуллярный · 15–20%</button>
+      </div>
+    </div>
+    <div class="cv-wrap cv-neph"><canvas id="cNephron"></canvas></div>
+    <div class="seg-wrap mt" style="margin-top:12px">
+      <div class="seg" id="stageSeg">
+        <button class="on" data-s="all">Все 3 этапа</button>
+        <button data-s="filt">① Фильтрация</button>
+        <button data-s="reab">② Реабсорбция</button>
+        <button data-s="sec">③ Секреция</button>
+      </div>
+      <span class="small mut" id="nephHint">Этап 1 — клубочек и силы Старлинга; этап 2 — канальцы, петля Генле, vasa recta и градиент; этап 3 — секреция в проксимальном канальце и КЩС в собирательной трубке.</span>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="cv-bar"><div class="cv-title"><span class="bdot" style="background:#fbbf24;box-shadow:0 0 10px #fbbf24"></span>Сценарии и вмешательства</div><span class="small mut">Пресет задаёт ползунки и переключатели; любой из них можно менять отдельно.</span></div>
+    <div class="chips" id="presetChips">
+      <button class="chip on" data-p="norm">Норма</button>
+      <button class="chip" data-p="dm">Сахарный диабет</button>
+      <button class="chip" data-p="di">Несахарный диабет</button>
+      <button class="chip" data-p="shock">Шок / олигурия</button>
+      <button class="chip" data-p="gn">Гломерулонефрит</button>
+      <button class="chip" data-p="furo">Фуросемид</button>
+      <button class="chip" data-p="stone">Камень (обструкция)</button>
+    </div>
+    <div class="chips mt" id="toggleChips">
+      <button class="chip on" data-t="auto"><i style="background:#34d399;color:#34d399"></i>Ауторегуляция (80–180 мм рт. ст.)</button>
+      <button class="chip" data-t="furosemide"><i style="background:#f59e0b;color:#f59e0b"></i>Фуросемид · блок NKCC2</button>
+      <button class="chip" data-t="thiazide"><i style="background:#38bdf8;color:#38bdf8"></i>Тиазид · блок NCC</button>
+      <button class="chip" data-t="gliflozin"><i style="background:#10b981;color:#10b981"></i>Глифлозин · блок SGLT2</button>
+      <button class="chip" data-t="damage"><i style="background:#f472b6;color:#f472b6"></i>Повреждение ГБМ / подоцитов</button>
+      <button class="chip" data-t="obstruction"><i style="background:#ef4444;color:#ef4444"></i>Обструкция оттока (↑ Pбоум)</button>
+      <button class="chip" data-t="infection"><i style="background:#e2e8f0;color:#e2e8f0"></i>Инфекция мочевых путей</button>
+      <button class="chip" data-t="cholestasis"><i style="background:#d97706;color:#d97706"></i>Холестаз (билирубин)</button>
+    </div>
+    <div class="sl-grid mt">
+      <div class="ctl"><div class="lbl"><span>Системное АД (среднее)</span><b id="vMap">95 мм рт. ст.</b></div><input type="range" id="slMap" min="45" max="210" step="1" value="95" aria-label="Системное АД"></div>
+      <div class="ctl"><div class="lbl"><span>Глюкоза плазмы</span><b id="vGlu">5,0 ммоль/л</b></div><input type="range" id="slGlu" min="3" max="24" step="0.1" value="5" aria-label="Глюкоза плазмы"></div>
+      <div class="ctl"><div class="lbl"><span>АДГ (вазопрессин)</span><b id="vAdh">50 %</b></div><input type="range" id="slAdh" min="0" max="100" step="1" value="50" aria-label="АДГ"></div>
+      <div class="ctl"><div class="lbl"><span>Альдостерон</span><b id="vAldo">40 %</b></div><input type="range" id="slAldo" min="0" max="100" step="1" value="40" aria-label="Альдостерон"></div>
+      <div class="ctl"><div class="lbl"><span>Паратгормон (ПТГ)</span><b id="vPth">40 %</b></div><input type="range" id="slPth" min="0" max="100" step="1" value="40" aria-label="ПТГ"></div>
+      <div class="ctl"><div class="lbl"><span>ПНУП / ANP</span><b id="vAnp">10 %</b></div><input type="range" id="slAnp" min="0" max="100" step="1" value="10" aria-label="ПНУП"></div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot" style="background:#34d399;box-shadow:0 0 10px #34d399"></span>Телеметрия</div>
+      <div class="seg" id="telSeg">
+        <button class="on" data-te="filt">Гемодинамика и фильтрация</button>
+        <button data-te="tub">Транспорт и градиент</button>
+        <button data-te="urine">Моча, осадок и патология</button>
+      </div>
+    </div>
+
+    <div class="tel-pane on" id="tel-filt">
+      <div class="grid g-2">
+        <div class="cv-wrap cv-starling"><canvas id="cStarling"></canvas></div>
+        <div class="grid g-2" style="gap:8px;align-content:start">
+          <div class="stat"><div class="k">Почечный плазмоток (ППТ)</div><div class="v md" id="stRPF">625 мл/мин</div><div class="n" id="stRPFn">~20–25% сердечного выброса</div></div>
+          <div class="stat"><div class="k">Почечный кровоток</div><div class="v md" id="stRBF">1136 мл/мин</div><div class="n">~1100–1200 мл крови/мин</div></div>
+          <div class="stat"><div class="k">СКФ</div><div class="v md" id="stGFR">125 мл/мин</div><div class="n">норма 90–125</div></div>
+          <div class="stat"><div class="k">Фильтрационная фракция</div><div class="v md" id="stFF">20 %</div><div class="n">ФФ = СКФ / ППТ</div></div>
+          <div class="stat"><div class="k">Pэфф на входе в клубочек</div><div class="v md" id="stNFP">+14,0 мм рт. ст.</div><div class="n">60 − 18 − 28</div></div>
+          <div class="stat"><div class="k">Pэфф на выходе</div><div class="v md" id="stNFPe">+2,5 мм рт. ст.</div><div class="n" id="stNFPeN">58 − 18 − 37,5</div></div>
+          <div class="stat"><div class="k">Первичная моча</div><div class="v md" id="stFiltVol">180 л/сут</div><div class="n">норма 150–180 л/сут</div></div>
+          <div class="stat"><div class="k">Онкотическое давление выносящей крови</div><div class="v md" id="stPiEff">37,5 мм рт. ст.</div><div class="n">растёт с 28 по мере фильтрации</div></div>
+        </div>
+      </div>
+      <div class="cards mt">
+        <div class="card">
+          <span class="tag red">Этап 1. Силы Старлинга</span>
+          <ul class="facts">
+            <li><b>Вход в клубочек:</b> P<sub>гидр.кап</sub> ≈ 60, P<sub>гидр.капс</sub> ≈ 18, P<sub>онк.плазмы</sub> ≈ 28 → <b>P<sub>эфф</sub> = +14 мм рт. ст.</b></li>
+            <li><b>Выход:</b> P<sub>гидр.кап</sub> ≈ 58, P<sub>онк.плазмы</sub> ≈ 36–38 → <b>P<sub>эфф</sub> = +2 мм рт. ст.</b> — фильтрация идёт по всей длине капилляра.</li>
+            <li>СКФ ≈ 90–125 мл/мин, первичная моча ≈ 150–180 л/сут; почки получают 20–25 % сердечного выброса.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag violet">Селективность фильтра</span>
+          <ul class="facts">
+            <li><b>Kf в 100–400 раз выше</b>, чем у скелетных капилляров; общая площадь фильтрации ≈ 1,5 м².</li>
+            <li><b>Радиус < 1,8 нм</b> — свободно (инулин 5,2 кДа, коэффициент просеивания 1,0); <b>> 4,2 нм</b> — блокируется.</li>
+            <li><b>Полианионный барьер</b> отталкивает альбумин (≈ 69 кДа, радиус 3,6 нм, коэффициент просеивания 0,0003).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag blue">Двойная ауторегуляция (АД 80–180 мм рт. ст.)</span>
+          <ul class="facts">
+            <li>Работает даже в денервированной почке: миогенный механизм + тубулогломерулярная обратная связь.</li>
+            <li><b>Эффект Остроумова–Бейлисса:</b> растяжение стенки приносящей артериолы → механочувствительные катионные каналы → деполяризация → вход Ca²⁺ через L-каналы → вазоконстрикция.</li>
+            <li><b>ККОС / TGF:</b> macula densa захватывает избыток NaCl через NKCC2 → расход АТФ → аденозин связывается с A1-рецепторами приносящей артериолы → сужение и ↓ секреции ренина.</li>
+            <li><b>Защита от ишемии:</b> PGE₂, PGI₂ и NO; НПВС снимают эту защиту — риск острой почечной недостаточности.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag gold">Типы нефронов</span>
+          <ul class="facts">
+            <li><b>Корковые (≈ 80–85 %):</b> тельца в коре, короткая петля Генле, выносящая артериола распадается на перитубулярные капилляры.</li>
+            <li><b>Юкстамедуллярные (≈ 15–20 %):</b> тельца на границе коры и мозга, длинные петли в пирамиде и пучки vasa recta — создают градиент 300 → 1200–1400 мОсм/л.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tel-pane" id="tel-tub">
+      <div class="grid g-2">
+        <div class="cv-wrap cv-titr"><canvas id="cTitration"></canvas></div>
+        <div class="grid g-2" style="gap:8px;align-content:start">
+          <div class="stat"><div class="k">Градиент мозга (вершина пирамиды)</div><div class="v md" id="stGrad">1200 мОсм/л</div><div class="n">от 300 в коре</div></div>
+          <div class="stat"><div class="k">Реабсорбция объёма</div><div class="v md">≈ 99 %</div><div class="n">65–70 % в проксимальном, 15–20 % в петле, 5–10 % в ДКТ и СТ</div></div>
+          <div class="stat"><div class="k">Фильтруемая глюкоза</div><div class="v md" id="stGluLoad">112 мг/мин</div><div class="n" id="stGluLoadN">Tm = 375 мг/мин (≈ 2,0 ммоль/мин)</div></div>
+          <div class="stat"><div class="k">Глюкозурия</div><div class="v md" id="stGluExc">0 г/сут</div><div class="n" id="stGluExcN">порог 180–200 мг/дл (9–10 ммоль/л)</div></div>
+          <div class="stat"><div class="k">Реабсорбция Na⁺ до собирательной трубки</div><div class="v md" id="stNaReab">≈ 97 %</div><div class="n">ПК 67% · ТАЛ 25% · ДКТ 5%</div></div>
+          <div class="stat"><div class="k">Экскреция Na⁺</div><div class="v md" id="stNaExc">0,6 %</div><div class="n" id="stNaExcN">~150 ммоль/сут</div></div>
+        </div>
+      </div>
+      <div class="cards mt">
+        <div class="card">
+          <span class="tag red">Проксимальный каналец (S1–S3)</span>
+          <ul class="facts">
+            <li><b>Изоосмотическая реабсорбция 65–70 % объёма</b> (~300 мОсм/л). Базолатеральная <b>Na⁺/K⁺-АТФаза</b> (3 Na⁺ наружу, 2 K⁺ внутрь; внутри Na⁺ ≈ 10–15 ммоль/л, потенциал −70 мВ).</li>
+            <li><b>S1:</b> NHE3 + люминальная карбоангидраза IV + цитоплазматическая КА II + базолатеральный NBCe1 (1 Na⁺ / 3 HCO₃⁻) возвращают 80–90 % бикарбонатов; <b>SGLT2</b> (1 Na⁺ : 1 глюкоза) — 90 % глюкозы; переносчики аминокислот, NaPi-IIa, лактата; пиноцитоз мелких белков с расщеплением в лизосомах.</li>
+            <li><b>S2–S3:</b> Cl⁻ в просвете растёт до 135–140 ммоль/л → парацеллюлярный выход Cl⁻ через плотные контакты → заряд в просвете +2…+4 мВ выталкивает Na⁺, K⁺, Ca²⁺, Mg²⁺ (solvent drag); <b>SGLT1</b> (2 Na⁺ : 1 глюкоза) — оставшиеся 10 %.</li>
+            <li><b>Транспортный максимум Tm ≈ 375 мг/мин</b> (~2,0 ммоль/мин); теоретический порог 300 мг/дл (16,6 ммоль/л), реальный почечный порог 180–200 мг/дл (9–10 ммоль/л) из-за рассеивания (splay).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag gold">Петля Генле и vasa recta</span>
+          <ul class="facts">
+            <li>Единичный эффект (200 мОсм/л) усиливается противотоком до <b>300–1200 мОсм/л</b>.</li>
+            <li><b>Тонкое нисходящее колено:</b> AQP1, выход 15–20 % воды, осмолярность растёт до 1200 мОсм/л.</li>
+            <li><b>Тонкое восходящее:</b> водонепроницаемо, ClC-Ka — пассивный выход NaCl.</li>
+            <li><b>Толстое восходящее («разводящий сегмент», без AQP):</b> NKCC2 (1 Na⁺ / 1 K⁺ / 2 Cl⁻, мишень петлевых диуретиков) + возврат K⁺ через ROMK создают люминальный потенциал +8…+10 мВ, выталкивающий Ca²⁺ и Mg²⁺ через клаудины-16 и -19; моча разводится до ~100 мОсм/л.</li>
+            <li><b>Vasa recta</b> как противоточный обменник уносят воду без вымывания градиента.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag green">Дистальный каналец и собирательные трубки</span>
+          <ul class="facts">
+            <li><b>Начальный ДИК:</b> тиазид-чувствительный NCC (разведение до 50 мОсм/л); трансцеллюлярная реабсорбция Ca²⁺ (ПТГ и витамин D → TRPV5 → кальбиндин → NCX1).</li>
+            <li><b>Главные клетки (~70 %):</b> альдостерон → MR (защита от кортизола ферментом 11β-HSD2) → синтез ENaC и Na⁺/K⁺-АТФазы; быстрый вход Na⁺ создаёт потенциал −30…−50 мВ, притягивающий K⁺ через ROMK и BK-каналы.</li>
+            <li><b>АДГ</b> → V2-рецепторы (Gs → цАМФ → ПКА) → экзоцитоз везикул с AQP2, выход воды через AQP3 и AQP4.</li>
+            <li><b>Рециркуляция мочевины</b> через UT-A1/UT-A3 и UT-A2 (500–600 мОсм/л, до 40–50 % концентрирующей способности).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag violet">Этап 3. Канальцевая секреция и КЩС</span>
+          <ul class="facts">
+            <li><b>Третично-активная секреция в ПК</b> через OAT1/OAT3 и OCT2 (обмен на α-кетоглутарат): желчные соли, оксалаты, ураты, мочевая кислота, креатинин, пенициллин, фуросемид, салицилаты, рентгеноконтрастные вещества, ПАГ.</li>
+            <li><b>Экскреция нелетучих кислот</b> (~50–80 ммоль H⁺/сут): α-вставочные клетки (при ацидозе: КА II, апикальная H⁺-АТФаза и H⁺/K⁺-АТФаза против градиента 1000:1, базолатеральный AE1) и β-вставочные клетки (при алкалозе: апикальный обменник пендрин).</li>
+            <li><b>Буферизация H⁺</b> (предел pH мочи 4,4–4,5): фосфатный буфер (титруемая кислотность HPO₄²⁻ + H⁺ → H₂PO₄⁻, ~20–30 ммоль/сут) и аммонийный буфер (аммониогенез из глутамина в ПК: 2 NH₄⁺ и 2 HCO₃⁻; в собирательных трубках неионная диффузия NH₃ + H⁺ → NH₄⁺, «ионная ловушка», 30–50 ммоль/сут в норме и до 300–400 ммоль/сут при ацидозе).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tel-pane" id="tel-urine">
+      <div class="grid g-2">
+        <div class="grid g-2" style="gap:8px;align-content:start">
+          <div class="stat"><div class="k">Суточный диурез</div><div class="v md" id="stDiuresis">1,7 л/сут</div><div class="n" id="stDiuresisN">норма 1000–2000 мл/сут</div></div>
+          <div class="stat"><div class="k">Осмолярность мочи</div><div class="v md" id="stUosm">558 мОсм/л</div><div class="n">норма 300–900</div></div>
+          <div class="stat"><div class="k">Удельный вес</div><div class="v md" id="stUSG">1,015</div><div class="n">норма 1,010–1,025</div></div>
+          <div class="stat"><div class="k">pH мочи</div><div class="v md" id="stPH">6,2</div><div class="n">норма 5,0–7,0</div></div>
+          <div class="stat"><div class="k">Мочевина</div><div class="v md" id="stUrea">25 г/сут</div><div class="n">норма 20–35</div></div>
+          <div class="stat"><div class="k">Креатинин</div><div class="v md" id="stCreat">1,4 г/сут</div><div class="n">норма 1,0–2,0</div></div>
+          <div class="stat"><div class="k">Мочевая кислота</div><div class="v md" id="stUA">0,6 г/сут</div><div class="n">норма 0,4–0,8</div></div>
+          <div class="stat"><div class="k">Na⁺</div><div class="v md" id="stNa">150 ммоль/сут</div><div class="n">норма 100–250</div></div>
+          <div class="stat"><div class="k">K⁺</div><div class="v md" id="stK">60 ммоль/сут</div><div class="n">норма 40–80</div></div>
+          <div class="stat"><div class="k">Cl⁻</div><div class="v md" id="stCl">150 ммоль/сут</div><div class="n">норма 110–250</div></div>
+          <div class="stat"><div class="k">Ca²⁺</div><div class="v md" id="stCa">4,4 ммоль/сут</div><div class="n">норма 2,5–7,5</div></div>
+          <div class="stat"><div class="k">Неорганический фосфор</div><div class="v md" id="stP">1,2 г/сут</div><div class="n">норма 0,8–1,3</div></div>
+          <div class="stat"><div class="k">NH₄⁺ / титруемая кислота</div><div class="v md" id="stNH4">45 / 25 ммоль/сут</div><div class="n">аммонийный и фосфатный буферы</div></div>
+          <div class="stat"><div class="k">Оксалаты · сульфаты</div><div class="v md" id="stOx">30 мг/сут</div><div class="n">следы уробилиногена и гиппуровой кислоты</div></div>
+        </div>
+        <div class="stack" id="urineStatus" style="gap:8px"></div>
+      </div>
+      <div class="cards mt">
+        <div class="card">
+          <span class="tag blue">Референсный состав конечной мочи (сутки)</span>
+          <ul class="facts">
+            <li>Диурез <b>1000–2000 мл/сут</b>; удельный вес <b>1,010–1,025</b>; осмолярность <b>300–900 мОсм/л</b>; pH <b>5,0–7,0</b>.</li>
+            <li>Мочевина <b>20–35 г</b>; креатинин <b>1,0–2,0 г</b>; мочевая кислота <b>0,4–0,8 г</b>; неорганический фосфор <b>0,8–1,3 г</b>.</li>
+            <li>Na⁺ <b>100–250 ммоль</b>; K⁺ <b>40–80 ммоль</b>; Cl⁻ <b>110–250 ммоль</b>; Ca²⁺ <b>2,5–7,5 ммоль</b>; сульфаты; оксалаты <b>до 40 мг</b>; следы уробилиногена и гиппуровой кислоты.</li>
+            <li><b>Норма осадка:</b> эритроциты 0–1 в поле зрения (2–3 у женщин), лейкоциты 0–3 (0–5 у женщин), единичные гиалиновые цилиндры.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag red">Как читать патологические компоненты</span>
+          <ul class="facts">
+            <li><b>Протеинурия > 150 мг/сут:</b> клубочковая (повреждение ГБМ/подоцитов), канальцевая (β₂-микроглобулин), перегрузочная (белок Бенс-Джонса, миоглобин).</li>
+            <li><b>Гематурия:</b> дисморфные акантоциты — клубочковое происхождение; неизменённые эритроциты — мочевые пути.</li>
+            <li><b>Цилиндры:</b> клеточные и зернистые — поражение канальцев; восковидные — хроническая болезнь почек; гиалиновые — норма.</li>
+            <li><b>Билирубинурия:</b> только прямой (конъюгированный) билирубин при холестазе; непрямой с альбумином не фильтруется.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tab-panel" id="tab-3">
+  <div class="sec-head">
+    <div class="eyebrow">Вкладка 3 · Шаг 3</div>
+    <h2>Эндокринология почек: системные гормональные связи</h2>
+    <p class="lead">Почка — эндокринный орган: ренин, эритропоэтин, кальцитриол, простагландины и кинины. Выберите гормон и состояние «Норма / Гипофункция / Гиперфункция»: на схеме оживут маршруты между почкой и органами-мишенями, а карточки ниже покажут механизм и клинику.</p>
+  </div>
+
+  <div class="card">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot"></span>Гормональные связи почка ↔ органы-мишени</div>
+      <div class="seg" id="endoState">
+        <button class="on" data-st="norm">Норма</button>
+        <button data-st="hypo">Гипофункция</button>
+        <button data-st="hyper">Гиперфункция</button>
+      </div>
+    </div>
+    <div class="cv-wrap cv-endo"><canvas id="cEndo"></canvas></div>
+    <div class="seg-wrap" style="margin-top:12px">
+      <div class="chips" id="endoChips">
+        <button class="chip on" data-h="renin"><i style="background:#f472b6;color:#f472b6"></i>Ренин · РААС</button>
+        <button class="chip" data-h="epo"><i style="background:#ef4444;color:#ef4444"></i>Эритропоэтин</button>
+        <button class="chip" data-h="calcitriol"><i style="background:#fbbf24;color:#fbbf24"></i>Кальцитриол</button>
+        <button class="chip" data-h="prost"><i style="background:#34d399;color:#34d399"></i>Простагландины · кинины</button>
+        <button class="chip" data-h="adh"><i style="background:#38bdf8;color:#38bdf8"></i>АДГ</button>
+        <button class="chip" data-h="aldo"><i style="background:#f59e0b;color:#f59e0b"></i>Альдостерон</button>
+        <button class="chip" data-h="anp"><i style="background:#22d3ee;color:#22d3ee"></i>ПНУП (ANP)</button>
+        <button class="chip" data-h="pth"><i style="background:#a78bfa;color:#a78bfa"></i>Паратгормон</button>
+        <button class="chip" data-h="calc"><i style="background:#94a3b8;color:#94a3b8"></i>Кальцитонин</button>
+      </div>
+    </div>
+    <p class="small mut" style="margin-top:8px">Наведите курсор на орган — подсказка покажет его роль в гормональной оси. Пунктирное кольцо — орган-мишень при дефиците, сплошное красное — при избытке; густота частиц отражает уровень гормона.</p>
+  </div>
+
+  <div class="grid g-2 mt">
+    <div class="card" id="endoInfo"></div>
+    <div class="card">
+      <span class="tag blue" id="endoStateTag">Состояние</span>
+      <h3 id="endoStateTitle">Норма</h3>
+      <ul class="facts" id="endoStateFacts"></ul>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot" style="background:#a78bfa;box-shadow:0 0 10px #a78bfa"></span>Сводка взаимодействия по 3 фазам мочеобразования</div>
+      <span class="small mut">Нажмите на гормон в карточке — он подсветится на схеме выше</span>
+    </div>
+    <div class="grid g-3" id="endoPhases"></div>
+  </div>
+</section>
+<section class="tab-panel" id="tab-4">
+  <div class="sec-head">
+    <div class="eyebrow">Вкладка 4 · Шаг 4</div>
+    <h2>Патологии диуреза: 15-секундная анимация</h2>
+    <p class="lead">Встроенный проигрыватель: каждые 15 секунд один синдром проходит путь «Норма (0–4 с) → Механизм поломки (4–10 с) → Итоговая моча в колбе (10–15 с)». Выберите синдром и сценарий, нажмите «Пуск» или тяните ползунок таймлайна.</p>
+  </div>
+
+  <div class="card">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot" style="background:#f472b6;box-shadow:0 0 10px #f472b6"></span>15 секунд: норма → механизм поломки → итоговая моча</div>
+      <span class="small mut">Таймлайн 0–15 с</span>
+    </div>
+    <div class="cv-wrap cv-diur"><canvas id="cDiur"></canvas></div>
+    <div class="seg-wrap" style="margin-top:10px">
+      <div class="chips" id="diurSyn">
+        <button class="chip on" data-syn="olig"><i style="background:#f59e0b;color:#f59e0b"></i>1 · Олигурия</button>
+        <button class="chip" data-syn="anur"><i style="background:#ef4444;color:#ef4444"></i>2 · Анурия</button>
+        <button class="chip" data-syn="poly"><i style="background:#38bdf8;color:#38bdf8"></i>3 · Полиурия</button>
+        <button class="chip" data-syn="noct"><i style="background:#a78bfa;color:#a78bfa"></i>4 · Никтурия</button>
+        <button class="chip" data-syn="iso"><i style="background:#34d399;color:#34d399"></i>5 · Изостенурия / гипостенурия</button>
+      </div>
+    </div>
+    <div class="seg-wrap" style="margin-top:8px">
+      <div class="chips" id="diurSub"></div>
+    </div>
+    <div class="seg-wrap" style="margin-top:12px;gap:12px">
+      <button class="btn" id="diurPlay">▶ Пуск</button>
+      <input type="range" id="diurTime" min="0" max="15" step="0.05" value="0" style="flex:1;min-width:160px" aria-label="Таймлайн 0–15 секунд">
+      <span class="small mut" id="diurTimeLbl" style="min-width:104px;text-align:right">0,0 с / 15 с</span>
+      <span class="tag" id="diurPhaseTag" style="margin:0">Норма</span>
+    </div>
+    <p class="small mut" style="margin-top:8px">Ось слева: систолическое АД, Pэфф (ЭФД) и СКФ. В центре: клубочек, канальцы, собирательная трубка и мочеточник. Справа: колба итоговой мочи с диурезом, плотностью, Na⁺ и давлением в капсуле (Pкапс); внизу — шкала плотности 1,000–1,032.</p>
+  </div>
+
+  <div class="grid g-2 mt">
+    <div class="card" style="margin:0">
+      <span class="tag blue" id="diurTag">Сценарий</span>
+      <h3 id="diurTitle">—</h3>
+      <h4 style="margin-top:6px">Механизм поломки</h4>
+      <ul class="facts" id="diurMech"></ul>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tag red">Итоговая моча</span>
+      <h3 id="diurOutTitle">—</h3>
+      <ul class="facts" id="diurOut"></ul>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot" style="background:#34d399;box-shadow:0 0 10px #34d399"></span>Сравнительная таблица синдромов диуреза</div>
+      <span class="small mut">Клик по строке — выбрать синдром на схеме</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="cmp" id="diurTable">
+        <thead><tr><th>Синдром / вариант</th><th>Диурез</th><th>Плотность</th><th>Na⁺ мочи</th><th>Ключевой механизм</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- ================= TAB 5 ================= -->
+<section class="tab-panel" id="tab-5">
+  <div class="sec-head">
+    <div class="eyebrow">Вкладка 5 · Шаг 5</div>
+    <h2>От крови до мочи · 3D-путь нефрона</h2>
+    <p class="lead">Объёмная 3D-анимация пути плазмы от почечной артерии до конечной мочи: что задерживается трёхслойным клубочковым фильтром, что проходит в первичную мочу и где каждый компонент реабсорбируется или секретируется.</p>
+  </div>
+
+  <div class="card">
+    <div class="cv-bar">
+      <div class="cv-title"><span class="bdot" style="background:#38bdf8;box-shadow:0 0 10px #38bdf8"></span>3D-путь образования мочи: кровь → фильтрация → канальцы → моча</div>
+      <div class="seg" id="path3dMode">
+        <button class="on" data-pm="norm">Норма</button>
+        <button data-pm="gbm">Повреждение ГБМ</button>
+        <button data-pm="dm">Сахарный диабет</button>
+      </div>
+    </div>
+
+    <div class="cv-wrap cv-path3d"><canvas id="cPath3D"></canvas><div class="cv-hint">перетаскивание — 3D-поворот · колесо — масштаб · наведение — детали</div></div>
+
+    <div class="seg-wrap" style="margin-top:12px;justify-content:space-between">
+      <div class="chips" id="path3dStages">
+        <button class="chip on" data-st="0">1 · Приток крови</button>
+        <button class="chip" data-st="1">2 · Клубочковый фильтр</button>
+        <button class="chip" data-st="2">3 · Проксимальный каналец</button>
+        <button class="chip" data-st="3">4 · Петля Генле</button>
+        <button class="chip" data-st="4">5 · ДКТ и собир. трубка</button>
+        <button class="chip" data-st="5">6 · Итоговая моча</button>
+      </div>
+      <div class="btn-row"><button class="btn ghost sm" id="path3dReset">Сброс 3D</button><button class="btn" id="path3dTour">▶ Автотур</button></div>
+    </div>
+
+    <div class="seg-wrap" style="margin-top:8px;justify-content:space-between">
+      <div class="chips" id="path3dFilter">
+        <button class="chip on" data-pf="all">Все вещества</button>
+        <button class="chip" data-pf="rbc"><i style="background:#ef4444;color:#ef4444"></i>Эритроциты</button>
+        <button class="chip" data-pf="alb"><i style="background:#a78bfa;color:#a78bfa"></i>Белки (альбумин)</button>
+        <button class="chip" data-pf="water"><i style="background:#38bdf8;color:#38bdf8"></i>Вода (H₂O)</button>
+        <button class="chip" data-pf="salt"><i style="background:#f59e0b;color:#f59e0b"></i>Na⁺ / Cl⁻</button>
+        <button class="chip" data-pf="glu"><i style="background:#10b981;color:#10b981"></i>Глюкоза</button>
+        <button class="chip" data-pf="urea"><i style="background:#f472b6;color:#f472b6"></i>Мочевина</button>
+        <button class="chip" data-pf="acid"><i style="background:#2dd4bf;color:#2dd4bf"></i>H⁺ / K⁺</button>
+      </div>
+      <div class="seg" id="path3dSpeed">
+        <button data-sp="0">Пауза</button>
+        <button data-sp="0.35">0.3×</button>
+        <button class="on" data-sp="1">1×</button>
+        <button data-sp="2">2×</button>
+      </div>
+    </div>
+
+    <div class="grid g-2 mt" style="gap:10px;margin-top:10px">
+      <div class="stat" style="padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span class="small">Давление в клубочке (Pкап)</span>
+          <b id="p3PcapVal" style="color:#7dd3fc">58 мм рт. ст.</b>
+        </div>
+        <input type="range" id="p3Pcap" min="40" max="75" value="58" aria-label="Давление в капиллярах клубочка">
+      </div>
+      <div class="stat" style="padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span class="small">АДГ / Вазопрессин (AQP2 в СТ)</span>
+          <b id="p3AdhVal" style="color:#38bdf8">65 %</b>
+        </div>
+        <input type="range" id="p3Adh" min="0" max="100" value="65" aria-label="Уровень АДГ">
+      </div>
+    </div>
+
+    <div class="seg-wrap" style="margin-top:10px;justify-content:space-between">
+      <div class="chips" id="path3dDrugs">
+        <button class="chip" data-drug="sglt2">Эмпаглифлозин (блок SGLT2)</button>
+        <button class="chip" data-drug="furo">Фуросемид (блок NKCC2)</button>
+        <button class="chip" data-drug="amil">Амилорид (блок ENaC)</button>
+      </div>
+      <div class="chips" id="path3dLayers">
+        <button class="chip on" data-lay="labels">Подписи 3D</button>
+        <button class="chip on" data-lay="flow">Стрелки потока</button>
+        <button class="chip on" data-lay="tgf">Импульсы ТГОС</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g-2 mt">  </div>
+
+  <div class="grid g-2 mt">
+    <div class="card" style="margin:0">
+      <span class="tag blue" id="p3Tag">Этап 1 из 6</span>
+      <h3 id="p3Title">—</h3>
+      <ul class="facts" id="p3Facts"></ul>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="tag green">Что проходит и что задерживается</span>
+      <h3 id="p3GateTitle">Селективность барьера и транспорта</h3>
+      <ul class="facts" id="p3Gate"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head">
+      <div><div class="eyebrow" id="mEyebrow">Ультраструктурная врезка</div><h3 id="mTitle">Врезка</h3></div>
+      <button class="xbtn" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-tools" id="mTools"></div>
+    <div class="cv-wrap modal-cv" id="insetWrap">
+      <canvas id="cInset1" class="cv-16x10"></canvas>
+      <canvas id="cInset2" class="cv-16x9" style="display:none"></canvas>
+    </div>
+    <div class="modal-info" id="mInfo"></div>
+  </div>
+</div>
+<div id="tip" class="tip"></div>
+
+<footer>
+  <span>REN · интерактивный симулятор физиологии почки · один HTML-файл, Canvas 2D</span>
+  <span>Все 5 вкладок готовы: анатомия · нефрон · эндокринология · патологии диуреза · 3D-путь мочи</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
